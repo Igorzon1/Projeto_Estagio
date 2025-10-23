@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Projeto_Estagio.Models.Fornecedor>
+
+@{
+    ViewData["Title"] = "Fornecedores";
+}
+
+<h1>Fornecedores</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Novo Fornecedor</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Imagem</th>
+            <th>Nome</th>
+            <th>CNPJ</th>
+            <th>Segmento</th>
+            <th>CEP</th>
+            <th>Endereço</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImagemFileName))
+                    {
+                        <img src="~/images/fornecedores/@item.ImagemFileName" alt="img" style="width:80px;height:60px;object-fit:cover;" />
+                    }
+                </td>
+                <td>@item.Nome</td>
+                <td>@item.Cnpj</td>
+                <td>@item.Segemento</td>
+                <td>@item.CEP</td>
+                <td>@item.Endereco</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Ver</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

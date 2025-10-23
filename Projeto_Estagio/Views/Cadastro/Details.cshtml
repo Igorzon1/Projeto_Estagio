@@ -1,0 +1,26 @@
+﻿@model Projeto_Estagio.Models.Fornecedor
+
+@{
+    ViewData["Title"] = "Detalhes";
+}
+
+<h1>Detalhes do Fornecedor</h1>
+
+<div>
+    <h4>@Model.Nome</h4>
+    <p>
+        <strong>CNPJ:</strong> @Model.Cnpj <br />
+        <strong>Segmento:</strong> @Model.Segemento <br />
+        <strong>CEP:</strong> @Model.CEP <br />
+        <strong>Endereço:</strong> @Model.Endereco <br />
+        @if (!string.IsNullOrEmpty(Model.ImagemFileName))
+        {
+            <img src="~/images/fornecedores/@Model.ImagemFileName" style="width:200px;height:150px;object-fit:cover;" />
+        }
+    </p>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</p>

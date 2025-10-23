@@ -1,0 +1,64 @@
+﻿@model Projeto_Estagio.Models.Fornecedor
+
+@{
+    ViewData["Title"] = "Editar Fornecedor";
+}
+
+<h1>Editar Fornecedor</h1>
+
+<form asp-action="Edit" enctype="multipart/form-data" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <!-- campos iguais aos do Create -->
+    <div class="form-group">
+        <label asp-for="Nome"></label>
+        <input asp-for="Nome" class="form-control" />
+        <span asp-validation-for="Nome" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Cnpj"></label>
+        <input asp-for="Cnpj" class="form-control" />
+        <span asp-validation-for="Cnpj" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Segemento"></label>
+        <select asp-for="Segemento" class="form-control" asp-items="Html.GetEnumSelectList<Projeto_Estagio.Models.Segmento>()"></select>
+        <span asp-validation-for="Segemento" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CEP"></label>
+        <input asp-for="CEP" class="form-control" />
+        <span asp-validation-for="CEP" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Endereco"></label>
+        <input asp-for="Endereco" class="form-control" />
+        <span asp-validation-for="Endereco" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Imagem atual</label><br />
+        @if (!string.IsNullOrEmpty(Model.ImagemFileName))
+        {
+            <img src="~/images/fornecedores/@Model.ImagemFileName" style="width:120px;height:90px;object-fit:cover;" />
+        }
+    </div>
+
+    <div class="form-group">
+        <label>Substituir imagem</label>
+        <input type="file" name="novaImagem" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
